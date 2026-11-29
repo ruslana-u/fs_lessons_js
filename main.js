@@ -1,11 +1,14 @@
 //  **Завдання:**
 //     1. Створення проекту: Ініціалізуйте новий проект та налаштуйте середовище для роботи з Jest. 
-// Для цього вам знадобиться створити новий каталог для проекту, ініціалізувати npm (`npm init -y`), встановити Jest як залежність розробки (`npm install --save-dev jest`) та додати в `package.json` скрипт для запуску тестів: `"test": "jest"`.
-//     2. Тестування функції `ageClassification(num)`:** Ваше завдання полягає у написанні тестів для функції `ageClassification(num)`, яка класифікує вік людини. 
+// Для цього вам знадобиться створити новий каталог для проекту, ініціалізувати npm (`npm init -y`), 
+// встановити Jest як залежність розробки (`npm install --save-dev jest`) та додати в `package.json` 
+// скрипт для запуску тестів: `"test": "jest"`.
+//     2. Тестування функції `ageClassification(num)`:** Ваше завдання полягає у написанні тестів 
+// для функції `ageClassification(num)`, яка класифікує вік людини. 
 // Тест повинен перевірити коректність роботи функції для всіх вказаних у прикладі діапазонів віку.
 
 function ageClassification(num) {
-  return num < 0 ? null :
+  return num <= 0 ? null :
     num <= 24 ? 'Дитинство' :
       num <= 44 ? 'Молодість' :
         num <= 65 ? 'Зрілість' :
@@ -32,44 +35,47 @@ function ageClassification(num) {
 // console.log('   150 :', ageClassification(150)) // 150 : null
 
 
-// 3. Тестування функції weekFn(cond): Напишіть тести для функції weekFn(cond), що повертає назву дня тижня за заданим числом. 
-// Тест повинен переконатися, що функція коректно повертає назви для чисел від 1 до 7, та повертає null для невідповідних значень (наприклад, 9, 1.5, '2').
+// 3. Тестування функції weekFn(cond): Напишіть тести для функції weekFn(cond), 
+// що повертає назву дня тижня за заданим числом. 
+// Тест повинен переконатися, що функція коректно повертає назви для чисел від 1 до 7, 
+// та повертає null для невідповідних значень (наприклад, 9, 1.5, '2').
 
 function weekFn(cond) {
   let str = ''
 
   switch (cond) {
     case 1:
-      str = 'Понеділок'
-      break
+      str = 'Понеділок';
+      break;
     case 2:
-      str = 'Вівторок'
-      break
+      str = 'Вівторок';
+      break;
     case 3:
-      str = 'Середа'
-      break
+      str = 'Середа';
+      break;
     case 4:
-      str = 'Четвер'
-      break
+      str = 'Четвер';
+      break;
     case 5:
-      str = 'П\'ятниця'
-      break
+      str = 'П\'ятниця';
+      break;
     case 6:
-      str = 'Субота'
-      break
+      str = 'Субота';
+      break;
     case 7:
-      str = 'Неділя'
-      break
+      str = 'Неділя';
+      break;
     default:
-      str = null
+      str = null;
   }
-
-  return str
+  return str;
 }
 
-console.log(weekFn(1))   // 'Понеділок'
-console.log(weekFn(3))   // 'Середа'
-console.log(weekFn(7))   // 'Неділя'
-console.log(weekFn(9))   // null
-console.log(weekFn(1.5)) // null
-console.log(weekFn('2')) // null
+// console.log(weekFn(1))   // 'Понеділок'
+// console.log(weekFn(3))   // 'Середа'
+// console.log(weekFn(7))   // 'Неділя'
+// console.log(weekFn(9))   // null
+// console.log(weekFn(1.5)) // null
+// console.log(weekFn('2')) // null
+
+module.exports = {ageClassification, weekFn};

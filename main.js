@@ -28,12 +28,21 @@ console.log('#14. JavaScript homework example file');
  *
  */
 
+const URL = 'https://jsonplaceholder.typicode.com';
+
 async function getData(segment) {
   try {
-    // const response = await fetch(...)
-    // code here
+    const response = await fetch(`${URL}${segment}`);
+    if (!response.ok) {
+      console.error(`Error. Status: ${response.status}`);
+      return response.status;
+    }
+    const data = await response.json();
+    console.log(data);
+    return data;
   } catch (error) {
-    // code here
+    console.error('Getting data error:', error.message);
+    return error.message;
   }
 }
 
@@ -65,10 +74,24 @@ async function getData(segment) {
 
 async function postData(segment, data) {
   try {
-    // const response = await fetch(...)
-    // code here
+    const response = await fetch(`${URL}${segment}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) {
+      const errorMessage = `Error. Status: ${response.status}`;
+      console.error(errorMessage);
+      return errorMessage;
+    }
+    const result = await response.json();
+    console.log(result);
+    return result;
   } catch (error) {
-    // code here
+    console.error('Posting data error:', error.message);
+    return error.message;
   }
 }
 
@@ -100,10 +123,24 @@ async function postData(segment, data) {
 
 async function putData(id, data) {
   try {
-    // const response = await fetch(...)
-    // code here
+    const response = await fetch(`${URL}/posts/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) {
+      const errorMessage = `Error. Status: ${response.status}`;
+      console.error(errorMessage);
+      return errorMessage;
+    }
+    const result = await response.json();
+    console.log(result);
+    return result;
   } catch (error) {
-    // code here
+    console.error('Updating data with PUT error:', error.message);
+    return error.message;
   }
 }
 
@@ -135,10 +172,24 @@ async function putData(id, data) {
 
 async function patchData(id, data) {
   try {
-    // const response = await fetch(...)
-    // code here
+    const response = await fetch(`${URL}/posts/${id}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) {
+      const errorMessage = `Error. Status: ${response.status}`;
+      console.error(errorMessage);
+      return errorMessage;
+    }
+    const result = await response.json();
+    console.log(result);
+    return result;
   } catch (error) {
-    // code here
+    console.error('Updating data with PATCH error:', error.message);
+    return error.message;
   }
 }
 
@@ -172,11 +223,20 @@ async function patchData(id, data) {
 
 async function deleteData(id) {
   try {
-    // const response = await fetch(...)
-    // code here
+    const response = await fetch(`${URL}/posts/${id}`, {
+      method: 'DELETE',
+    });
+    if (!response.ok) {
+      console.error(`Failed to delete post with id ${id}. Status: ${response.status}`);
+      return response.status;
+    }
+    console.log(`Post with id ${id} has been successfully deleted`);
+    return true;
   } catch (error) {
-    // code here
+    console.error(`Error during deletion: ${error.message}`);
+    return error.message;
   }
 }
 
-export { getData, postData, putData, patchData, deleteData };
+
+// export { getData, postData, putData, patchData, deleteData };
